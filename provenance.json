@@ -3,8 +3,8 @@
   "kind": "unsigned-source-record",
   "maintainer": "Ge Jiayu",
   "originalWebsite": "https://gejiayu.top/",
-  "recordedAt": "2026-10-16T06:40:20.640Z",
-  "sourceRevisionAtRecording": "b94bac24632a768ced796dfba42fd9b810388329",
+  "recordedAt": "2026-12-04T11:17:12.290Z",
+  "sourceRevisionAtRecording": "eed5e3a0d146487d09c159dd1fe551a1ca04694c",
   "algorithm": "sha256",
   "imageReusePolicy": "https://gejiayu.top/ASSET-RIGHTS.md",
   "priorVersions": [
@@ -28,8 +28,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "134efe501f6e91f4f331d24a713f5559d0853878bc52b5223b9fcdc7c92f5bbf",
-      "bytes": 6486
+      "sha256": "8ce75e29a1a505aa1174ddfd7a477144d458554f5ba749f0fbec852bad6fbecd",
+      "bytes": 6638
     },
     {
       "path": "css/home.css",

@@ -770,13 +770,21 @@
     {
       id: 'yunnan', svgName: '云南省', short: '云南', en: 'Yunnan', label: [429, 350],
       cities: [
-        { id: 'dali', name: '大理', en: 'Dali', spot: '喜洲古镇', spotEn: 'Xizhou Old Town', loc: '云南 · 大理', img: 'assets/travel-yunnan.webp', album: ['assets/travel-yunnan.webp'] }
+        { id: 'dali', name: '大理', en: 'Dali', spot: '喜洲古镇', spotEn: 'Xizhou Old Town', loc: '云南 · 大理', img: 'assets/travel-yunnan.webp', album: ['assets/travel-yunnan.webp'] },
+        { id: 'lijiang', name: '丽江', en: 'Lijiang', spot: '丽江古城', spotEn: 'Lijiang Old Town', loc: '云南 · 丽江', img: 'assets/travel-lijiang.webp', album: ['assets/travel-lijiang.webp'] }
       ]
     },
     {
       id: 'sichuan', svgName: '四川省', short: '四川', en: 'Sichuan', label: [444.7, 287.7],
       cities: [
-        { id: 'jiuzhaigou', name: '九寨沟', en: 'Jiuzhaigou', spot: '九寨沟', spotEn: 'Jiuzhaigou Valley', loc: '四川 · 阿坝', img: 'assets/travel-sichuan.webp', album: ['assets/travel-sichuan.webp'] }
+        { id: 'jiuzhaigou', name: '九寨沟', en: 'Jiuzhaigou', spot: '九寨沟', spotEn: 'Jiuzhaigou Valley', loc: '四川 · 阿坝', img: 'assets/travel-sichuan.webp', album: ['assets/travel-sichuan.webp'] },
+        { id: 'chengdu', name: '成都', en: 'Chengdu', spot: '待补充照片', spotEn: 'Photo coming soon', loc: '四川 · 成都', placeholder: true, album: [] }
+      ]
+    },
+    {
+      id: 'chongqing', svgName: '重庆市', short: '重庆', en: 'Chongqing', label: [503.5, 297.1],
+      cities: [
+        { id: 'chongqing', name: '重庆', en: 'Chongqing', spot: '山城夜景', spotEn: 'Chongqing by Night', loc: '重庆', img: 'assets/travel-chongqing.webp', album: ['assets/travel-chongqing.webp'] }
       ]
     },
     {
@@ -788,7 +796,15 @@
     {
       id: 'qinghai', svgName: '青海省', short: '青海', en: 'Qinghai', label: [367.1, 231.1],
       cities: [
-        { id: 'menyuan', name: '门源', en: 'Menyuan', spot: '仙米国家森林公园', spotEn: 'Xianmi National Forest Park', loc: '青海 · 门源', img: 'assets/travel-qinghai.webp', album: ['assets/travel-qinghai.webp'] }
+        { id: 'menyuan', name: '门源', en: 'Menyuan', spot: '仙米国家森林公园', spotEn: 'Xianmi National Forest Park', loc: '青海 · 门源', img: 'assets/travel-qinghai.webp', album: ['assets/travel-qinghai.webp'] },
+        { id: 'chaka', name: '茶卡', en: 'Chaka', spot: '茶卡盐湖', spotEn: 'Chaka Salt Lake', loc: '青海 · 茶卡', img: 'assets/travel-qinghai-chaka.webp', album: ['assets/travel-qinghai-chaka.webp'] }
+      ]
+    },
+    {
+      id: 'gansu', svgName: '甘肃省', short: '甘肃', en: 'Gansu', label: [456.5, 208.7],
+      cities: [
+        { id: 'zhangye', name: '张掖', en: 'Zhangye', spot: '七彩丹霞', spotEn: 'Zhangye Danxia', loc: '甘肃 · 张掖', img: 'assets/travel-gansu-danxia.webp', album: ['assets/travel-gansu-danxia.webp'] },
+        { id: 'dunhuang', name: '敦煌', en: 'Dunhuang', spot: '鸣沙山月牙泉', spotEn: 'Crescent Lake & Singing Sand Dunes', loc: '甘肃 · 敦煌', img: 'assets/travel-gansu-dunhuang.webp', album: ['assets/travel-gansu-dunhuang.webp'] }
       ]
     },
     {
@@ -853,9 +869,9 @@
       }
     });
 
-    var cn = REGIONS.filter(function (r) { return r.svgName.indexOf('省') > -1; }).length;
+    var cn = REGIONS.filter(function (r) { return /[省市]$/.test(r.svgName); }).length;
     var os = REGIONS.length - cn;
-    $('tvMapStats').textContent = '中国 ' + cn + ' 省 · 海外 ' + os + ' 国';
+    $('tvMapStats').textContent = '中国 ' + cn + ' 省市 · 海外 ' + os + ' 国';
   })();
 
   // ---------- 选择省 / 国家 ----------
@@ -887,9 +903,9 @@
     r.cities.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'travel-city-btn';
+      b.className = 'travel-city-btn' + (c.placeholder ? ' pending' : '');
       b.dataset.city = c.id;
-      b.innerHTML = c.name + '<small>' + c.en + '</small>';
+      b.innerHTML = c.name + (c.placeholder ? '<small>待补</small>' : '<small>' + c.en + '</small>');
       b.addEventListener('click', function () { selectCity(c.id); });
       list.appendChild(b);
     });
@@ -908,7 +924,20 @@
       b.classList.toggle('active', b.dataset.city === cityId);
     });
 
+    var preview = $('tvPreview');
     var img = $('tvPreviewImg');
+    preview.classList.toggle('is-empty', !!c.placeholder);
+
+    if (c.placeholder) {
+      img.removeAttribute('src');
+      $('tvPreviewName').textContent = c.name;
+      $('tvPreviewEn').textContent = c.en;
+      $('tvPreviewLoc').textContent = c.loc;
+      $('tvMoreBtn').disabled = true;
+      $('tvMoreCount').textContent = '（待补充）';
+      return;
+    }
+
     img.style.opacity = '0';
     img.onload = function () { img.style.opacity = '1'; };
     img.src = c.img;

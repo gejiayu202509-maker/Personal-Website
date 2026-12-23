@@ -790,7 +790,33 @@
     {
       id: 'guizhou', svgName: '贵州省', short: '贵州', en: 'Guizhou', label: [492.9, 330.1],
       cities: [
-        { id: 'qiandongnan', name: '黔东南', en: 'Qiandongnan', spot: '千户苗寨', spotEn: 'Miao Village', loc: '贵州 · 黔东南', img: 'assets/travel-guizhou.webp', album: ['assets/travel-guizhou.webp'] }
+        { id: 'qiandongnan', name: '黔东南', en: 'Qiandongnan', spot: '千户苗寨', spotEn: 'Miao Village', loc: '贵州 · 黔东南', img: 'assets/travel-guizhou.webp', album: ['assets/travel-guizhou.webp'] },
+        { id: 'guiyang', name: '贵阳', en: 'Guiyang', spot: '甲秀楼', spotEn: 'Jiaxiu Tower', loc: '贵州 · 贵阳', img: 'assets/travel-guiyang.webp', album: ['assets/travel-guiyang.webp'] }
+      ]
+    },
+    {
+      id: 'guangdong', svgName: '广东省', short: '广东', en: 'Guangdong', label: [569.4, 372.6],
+      cities: [
+        { id: 'guangzhou', name: '广州', en: 'Guangzhou', spot: '广州天际线', spotEn: 'Guangzhou Skyline', loc: '广东 · 广州', img: 'assets/travel-guangzhou.webp', album: ['assets/travel-guangzhou.webp', 'assets/travel-guangzhou-2.webp'] },
+        { id: 'shenzhen', name: '深圳', en: 'Shenzhen', spot: '南头古城', spotEn: 'Nantou Ancient City', loc: '广东 · 深圳', img: 'assets/travel-shenzhen.webp', album: ['assets/travel-shenzhen.webp'] }
+      ]
+    },
+    {
+      id: 'guangxi', svgName: '广西壮族自治区', short: '广西', en: 'Guangxi', label: [515.3, 367.9],
+      cities: [
+        { id: 'guilin', name: '桂林', en: 'Guilin', spot: '桂林山水', spotEn: 'Guilin Landscape', loc: '广西 · 桂林', img: 'assets/travel-guilin.webp', album: ['assets/travel-guilin.webp'] }
+      ]
+    },
+    {
+      id: 'hainan', svgName: '海南省', short: '海南', en: 'Hainan', label: [525.9, 422.1],
+      cities: [
+        { id: 'haikou', name: '海口', en: 'Haikou', spot: '海南中学', spotEn: 'Hainan High School', loc: '海南 · 海口', img: 'assets/travel-haikou.webp', album: ['assets/travel-haikou.webp'] }
+      ]
+    },
+    {
+      id: 'fujian', svgName: '福建省', short: '福建', en: 'Fujian', label: [623.5, 340.8],
+      cities: [
+        { id: 'putian', name: '莆田', en: 'Putian', spot: '中国鞋都', spotEn: "China's Shoe Capital", loc: '福建 · 莆田', img: 'assets/travel-putian.webp', album: ['assets/travel-putian.webp', 'assets/travel-putian-2.webp'] }
       ]
     },
     {
@@ -810,7 +836,8 @@
     {
       id: 'malaysia', svgName: 'Malaysia', short: '马来西亚', en: 'Malaysia', label: [426, 596],
       cities: [
-        { id: 'malaysia-sunset', name: '马来西亚', en: 'Malaysia', spot: '海边日落', spotEn: 'Malaysia Sunset', loc: '马来西亚', img: 'assets/travel-malaysia.webp', album: ['assets/travel-malaysia.webp'] }
+        { id: 'kota-kinabalu', name: '亚庇', en: 'Kota Kinabalu', spot: '海边日落', spotEn: 'Kota Kinabalu Sunset', loc: '马来西亚 · 亚庇', img: 'assets/travel-malaysia.webp', album: ['assets/travel-malaysia.webp'] },
+        { id: 'kuala-lumpur', name: '吉隆坡', en: 'Kuala Lumpur', spot: '双子塔', spotEn: 'Petronas Twin Towers', loc: '马来西亚 · 吉隆坡', img: 'assets/travel-kuala-lumpur.webp', album: ['assets/travel-kuala-lumpur.webp'] }
       ]
     },
     {
@@ -869,9 +896,9 @@
       }
     });
 
-    var cn = REGIONS.filter(function (r) { return /[省市]$/.test(r.svgName); }).length;
+    var cn = REGIONS.filter(function (r) { return /[\u4e00-\u9fa5]/.test(r.svgName); }).length;
     var os = REGIONS.length - cn;
-    $('tvMapStats').textContent = '中国 ' + cn + ' 省市 · 海外 ' + os + ' 国';
+    $('tvMapStats').textContent = '中国 ' + cn + ' 地 · 海外 ' + os + ' 国';
   })();
 
   // ---------- 选择省 / 国家 ----------

@@ -804,7 +804,7 @@
     {
       id: 'hongkong', svgName: '香港特别行政区', short: '香港', en: 'Hong Kong', label: [579, 407], dot: [578.5, 385.6],
       cities: [
-        { id: 'victoria-harbour', name: '香港', en: 'Hong Kong', spot: '维多利亚港', spotEn: 'Victoria Harbour', loc: '香港', img: 'assets/travel-hongkong.webp', album: ['assets/travel-hongkong.webp'] }
+        { id: 'victoria-harbour', name: '香港', en: 'Hong Kong', spot: '维多利亚港', spotEn: 'Victoria Harbour', loc: '香港', img: 'assets/travel-hongkong.webp', album: ['assets/travel-hongkong.webp'], pos: '50% 0%' }
       ]
     },
     {
@@ -973,6 +973,7 @@
     }
 
     img.style.opacity = '0';
+    img.style.objectPosition = c.pos || '50% 50%';
     img.onload = function () { img.style.opacity = '1'; };
     img.src = c.img;
     img.alt = c.spot + ' · ' + c.loc;

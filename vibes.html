@@ -862,6 +862,7 @@
 
   var PASSWORD = '123456'; // 相册密码
   var state = { region: null, city: null };
+  var previewSeq = 0;
   var SVGNS = 'http://www.w3.org/2000/svg';
   var $ = function (id) { return document.getElementById(id); };
 
@@ -959,6 +960,7 @@
 
     var preview = $('tvPreview');
     var img = $('tvPreviewImg');
+    var seq = ++previewSeq;
     preview.classList.toggle('is-empty', !!c.placeholder);
 
     if (c.placeholder) {
@@ -972,11 +974,17 @@
       return;
     }
 
+    // 旧图先淡出；等新图预加载完成后再同时切换 src 与 object-position，避免旧图被新裁切位置闪现
     img.style.opacity = '0';
-    img.style.objectPosition = c.pos || '50% 50%';
-    img.onload = function () { img.style.opacity = '1'; };
-    img.src = c.img;
-    img.alt = c.spot + ' · ' + c.loc;
+    var pre = new Image();
+    pre.onload = function () {
+      if (seq !== previewSeq) return;
+      img.style.objectPosition = c.pos || '50% 50%';
+      img.src = c.img;
+      img.alt = c.spot + ' · ' + c.loc;
+      img.style.opacity = '1';
+    };
+    pre.src = c.img;
 
     $('tvPreviewName').textContent = c.spot;
     $('tvPreviewEn').textContent = c.spotEn;

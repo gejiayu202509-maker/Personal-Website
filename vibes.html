@@ -367,6 +367,12 @@
       margin-top: 10px; padding: 0 4px; font-size: 11px; color: var(--text-muted);
     }
     .travel-map-caption strong { color: var(--text-secondary); font-weight: 500; }
+    .travel-map-caption-en { margin-top: 2px; }
+    .travel-preview-empty em { font-style: normal; font-size: 11px; opacity: .78; }
+    .tv-btn-en { font-style: normal; font-weight: 400; font-size: 11px; opacity: .75; }
+    .tv-modal-en { font-size: 11px; opacity: .78; }
+    .travel-modal-card h3 span { font-family: var(--font-sans); font-size: 12px; font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+    .travel-btn span { font-size: 11px; opacity: .65; margin-left: 2px; }
     .map-legend { display: inline-flex; align-items: center; gap: 5px; }
     .map-legend i { width: 10px; height: 10px; border-radius: 3px; background: #A84844; display: inline-block; }
     .map-legend i.off { background: #E4DDD1; border: 0.5px solid rgba(44, 44, 42, 0.12); }
@@ -731,7 +737,7 @@
   <div class="container">
     <p class="section-label reveal">Travel</p>
     <h2 class="section-title reveal reveal-delay-1" style="font-size: 26px;">去过的地方 <span style="font-size:13px;color:var(--text-muted);">Places I've Been</span></h2>
-    <p class="travel-sub reveal reveal-delay-2">地图聚焦亚洲：中国按省级行政区点亮、海外按国家点亮，仅记录 2025 年 6 月之后去过的地方。点击点亮的省份或国家，查看该地区的城市与景点。</p>
+    <p class="travel-sub reveal reveal-delay-2">地图聚焦亚洲：中国按省级行政区点亮、海外按国家点亮，仅记录 2025 年 6 月之后去过的地方。点击点亮的省份或国家，查看该地区的城市与景点。<br><span style="font-size:12px;color:var(--text-muted);">An Asia-focused map: Chinese provinces and overseas countries light up once visited — only places since June 2025. Click a lit region to see its cities and spots.</span></p>
 
     <div class="travel-map-layout reveal">
       <div class="travel-map-card">
@@ -755,6 +761,10 @@
           <span>数据范围：<strong>2025 年 6 月之后</strong> · <span class="map-legend"><i></i>去过</span> <span class="map-legend"><i class="off"></i>未点亮</span></span>
           <span id="tvMapStats"></span>
         </div>
+        <div class="travel-map-caption travel-map-caption-en">
+          <span>Data since June 2025 · Visited / Not lit</span>
+          <span id="tvMapStatsEn"></span>
+        </div>
       </div>
 
       <aside class="travel-panel">
@@ -767,8 +777,8 @@
 
         <article class="travel-preview" id="tvPreview">
           <div class="travel-preview-img-wrap">
-            <span class="tp-tag">封面</span>
-            <div class="travel-preview-empty"><strong>＋</strong><span>待补充照片</span></div>
+            <span class="tp-tag">封面 Cover</span>
+            <div class="travel-preview-empty"><strong>＋</strong><span>待补充照片</span><em>Photo coming soon</em></div>
             <img id="tvPreviewImg" src="" alt="">
           </div>
           <div class="travel-preview-body">
@@ -780,7 +790,7 @@
             </div>
             <button class="travel-more-btn" id="tvMoreBtn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              查看更多照片 <span id="tvMoreCount"></span>
+              查看更多照片 <em class="tv-btn-en">More photos</em> <span id="tvMoreCount"></span>
             </button>
           </div>
         </article>
@@ -834,14 +844,14 @@
 <!-- 旅行相册弹窗 -->
 <div class="travel-modal" id="tvPwModal" hidden>
   <div class="travel-modal-card" role="dialog" aria-modal="true" aria-labelledby="tvPwTitle">
-    <button class="travel-modal-close" type="button" data-tv-close="tvPwModal" aria-label="关闭">&times;</button>
-    <h3 id="tvPwTitle">查看全部照片</h3>
-    <p id="tvPwSub">输入密码后，可以看更多回忆。</p>
-    <input class="travel-pw-input" id="tvPwInput" type="password" placeholder="输入密码" autocomplete="off">
+    <button class="travel-modal-close" type="button" data-tv-close="tvPwModal" aria-label="关闭 Close">&times;</button>
+    <h3 id="tvPwTitle">查看全部照片 <span>More Photos</span></h3>
+    <p id="tvPwSub">输入密码后，可以看更多回忆。<br><span class="tv-modal-en">Enter the password to see more photos.</span></p>
+    <input class="travel-pw-input" id="tvPwInput" type="password" placeholder="输入密码 · Password" autocomplete="off">
     <div class="travel-pw-error" id="tvPwError"></div>
     <div class="travel-modal-actions">
-      <button class="travel-btn" type="button" data-tv-close="tvPwModal">取消</button>
-      <button class="travel-btn travel-btn-primary" id="tvPwSubmit" type="button">解锁</button>
+      <button class="travel-btn" type="button" data-tv-close="tvPwModal">取消 <span>Cancel</span></button>
+      <button class="travel-btn travel-btn-primary" id="tvPwSubmit" type="button">解锁 <span>Unlock</span></button>
     </div>
   </div>
 </div>
@@ -849,9 +859,9 @@
 <!-- 旅行相册 -->
 <div class="travel-modal travel-gallery-modal" id="tvGalleryModal" hidden>
   <div class="travel-modal-card" role="dialog" aria-modal="true" aria-labelledby="tvGalTitle">
-    <button class="travel-modal-close" type="button" data-tv-close="tvGalleryModal" aria-label="关闭">&times;</button>
-    <h3 id="tvGalTitle">相册</h3>
-    <p>这里的回忆照片。</p>
+    <button class="travel-modal-close" type="button" data-tv-close="tvGalleryModal" aria-label="关闭 Close">&times;</button>
+    <h3 id="tvGalTitle">相册 <span>Album</span></h3>
+    <p>这里的回忆照片。<br><span class="tv-modal-en">Memories from this place.</span></p>
     <div class="travel-gallery-grid" id="tvGalleryGrid"></div>
   </div>
 </div>
@@ -1008,6 +1018,7 @@
     var cn = REGIONS.filter(function (r) { return /[\u4e00-\u9fa5]/.test(r.svgName); }).length;
     var os = REGIONS.length - cn;
     $('tvMapStats').textContent = '中国 ' + cn + ' 地 · 海外 ' + os + ' 国';
+    $('tvMapStatsEn').textContent = cn + ' in China · ' + os + ' abroad';
   })();
 
   // ---------- 选择省 / 国家 ----------
@@ -1041,7 +1052,7 @@
       b.type = 'button';
       b.className = 'travel-city-btn' + (c.placeholder ? ' pending' : '');
       b.dataset.city = c.id;
-      b.innerHTML = c.name + (c.placeholder ? '<small>待补</small>' : '<small>' + c.en + '</small>');
+      b.innerHTML = c.name + (c.placeholder ? '<small>待补 · Soon</small>' : '<small>' + c.en + '</small>');
       b.addEventListener('click', function () { selectCity(c.id); });
       list.appendChild(b);
     });
@@ -1105,7 +1116,7 @@
     pendingCity = state.city;
     $('tvPwError').textContent = '';
     $('tvPwInput').value = '';
-    $('tvPwSub').textContent = '输入密码后，可以看「' + pendingCity.spot + '」保存的更多回忆（' + pendingCity.album.length + ' 张）。';
+    $('tvPwSub').innerHTML = '输入密码后，可以看「' + pendingCity.spot + '」保存的更多回忆（' + pendingCity.album.length + ' 张）。<br><span class="tv-modal-en">Enter the password to see more memories from ' + pendingCity.spot + ' (' + pendingCity.album.length + ' photos).</span>';
     $('tvPwModal').hidden = false;
     setTimeout(function () { $('tvPwInput').focus(); }, 50);
   });
@@ -1116,7 +1127,7 @@
       $('tvPwModal').hidden = true;
       openGallery(pendingCity);
     } else {
-      $('tvPwError').textContent = '密码不对，再试试。';
+      $('tvPwError').innerHTML = '密码不对，再试试。<span class="tv-modal-en"> Incorrect password — try again.</span>';
       $('tvPwInput').select();
     }
   }

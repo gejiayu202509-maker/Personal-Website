@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://gejiayu.top/projects.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/favicon.svg">
-  <meta name="description" content="葛家羽的项目与经历：ST 投研工作台前期研究框架、雅思写作与口语学习产品、AI 与机器人场景学习提案、Sun Life 香港大湾区精英实习计划，以及个人网站。">
+  <meta name="description" content="葛家羽的项目与经历：Solomon Learning Limited AI 软件工程实习、HKDSE 英文小组讨论陪练、ST 投研工作台前期研究框架、雅思写作与口语学习产品。">
   <meta name="theme-color" content="#A04040">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects — Ge Jiayu">
@@ -48,8 +48,6 @@
       display: grid; gap: var(--gap); align-items: start;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .proj-grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
     /* Tier 1: featured internship cards */
     .proj-grid--featured .project-card {
       border-top: 3px solid var(--primary);
@@ -60,7 +58,49 @@
     .proj-grid--featured .project-type {
       background: var(--primary-bg); color: var(--primary);
     }
-    /* EDU Group: part-time, ongoing — green accent to differ from the two completed internships */
+    .proj-grid--featured .project-card.proj-card--current {
+      border-top-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-bg), var(--bg-card) 34%);
+    }
+    .proj-grid--featured .proj-card--current .project-type {
+      background: var(--accent-bg); color: var(--accent);
+    }
+    .proj-card--current .project-org { color: var(--accent); }
+    .proj-case-link {
+      align-self: flex-start;
+      margin-top: 16px;
+      color: var(--accent);
+      font-size: 13px;
+      text-underline-offset: 3px;
+    }
+    .proj-case {
+      grid-column: 1 / -1;
+      scroll-margin-top: calc(var(--nav-height) + 20px);
+    }
+    .proj-case-work {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+      margin-top: 4px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .proj-case-work h4 { font-size: 14px; font-weight: 500; }
+    .proj-case-work h4 span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .proj-case-work p {
+      margin-top: 6px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .proj-case-work p[lang="en"] { color: var(--text-muted); font-size: 12px; }
+
+    /* EDU Group: ongoing part-time role */
     .proj-grid--featured .project-card.proj-card--parttime {
       border-top-color: var(--green);
       background: linear-gradient(180deg, rgba(15, 110, 86, 0.06), var(--bg-card) 34%);
@@ -95,11 +135,12 @@
     .proj-minor-desc span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     @media (max-width: 900px) {
-      .proj-grid, .proj-grid--featured { grid-template-columns: 1fr; }
+      .proj-grid { grid-template-columns: 1fr; }
       .proj-tier + .proj-tier { margin-top: 48px; }
     }
     @media (max-width: 560px) {
       .proj-minor-item { padding: 14px 14px; gap: 12px; }
+      .proj-case-work { grid-template-columns: 1fr; }
     }
   </style></head>
 <body>
@@ -141,6 +182,18 @@
         <span class="proj-tier-kicker">01 · Featured</span>
       </div>
       <div class="proj-grid proj-grid--featured">
+
+        <article class="project-card proj-card--current reveal reveal-delay-1">
+          <div class="project-icon" style="background: var(--accent-bg);" aria-hidden="true"><img src="assets/icons/code-xml.svg" width="22" height="22" alt=""></div>
+          <div class="project-type">进行中实习 <span lang="en">Ongoing Internship</span></div>
+          <div class="project-org" lang="en">Solomon Learning Limited</div>
+          <h3 class="project-title">AI 软件工程实习生<span class="project-title-en" lang="en">AI Software Engineering Intern</span></h3>
+          <div class="project-desc">
+            <p>开发面向 HKDSE 英文口试的 AI 小组讨论陪练，负责实时语音互动、讨论后反馈和端到端测试。</p>
+            <p class="project-desc-en" lang="en">Building an AI group discussion coach for the HKDSE English oral exam, with work spanning real-time voice interaction, post-discussion feedback, and end-to-end testing.</p>
+          </div>
+          <a class="proj-case-link" href="#group-discussion-coach">查看项目案例 <span lang="en">· View Case Study</span> <span aria-hidden="true">&rarr;</span></a>
+        </article>
 
         <!-- 广发乾和 -->
         <div class="project-card reveal reveal-delay-1">
@@ -205,6 +258,37 @@
         <span class="proj-tier-kicker">02 · Projects</span>
       </div>
       <div class="proj-grid">
+
+        <article class="project-card proj-case reveal" id="group-discussion-coach">
+          <div class="project-icon" style="background: var(--accent-bg);" aria-hidden="true"><img src="assets/icons/languages.svg" width="22" height="22" alt=""></div>
+          <div class="project-type tag-accent"><span lang="en">Solomon Learning Limited</span> 实习项目 <span lang="en">Internship Project</span></div>
+          <h3 class="project-title">HKDSE 英文小组讨论陪练<span class="project-title-en" lang="en">Group Discussion Coach</span></h3>
+          <div class="project-desc">
+            <p>让学生与同学和 AI 队友一起练习英文小组讨论，结束后按沟通策略、词汇与语言、观点与组织、发音与表达四个维度查看反馈。</p>
+            <p class="project-desc-en" lang="en">Students practise English group discussions with peers and AI partners, then review feedback on communication strategies, vocabulary and language, ideas and organisation, and pronunciation and delivery.</p>
+          </div>
+          <ul class="proj-case-work">
+            <li>
+              <h4>实时语音互动 <span lang="en">Real-time Voice</span></h4>
+              <p>实现真人与 AI 的轮流发言，并把转写和录音对应到正确的发言者。</p>
+              <p lang="en">Built turn-taking for human and AI speakers and linked transcripts and recordings to the correct speaker.</p>
+            </li>
+            <li>
+              <h4>可核对的评分反馈 <span lang="en">Evidence-based Feedback</span></h4>
+              <p>把情境中的具体发言和录音证据纳入反馈，让学生能回到原话理解评分依据。</p>
+              <p lang="en">Linked feedback to excerpts and audio evidence so students can review what informed each assessment.</p>
+            </li>
+            <li>
+              <h4>端到端测试 <span lang="en">End-to-end Testing</span></h4>
+              <p>用实际讨论测试从发言到报告的完整流程。系统已能生成四维评分报告，评分准确性待教师校准。</p>
+              <p lang="en">Tested the full flow with live discussions. The system can produce a four-part report, with scoring accuracy pending teacher calibration.</p>
+            </li>
+          </ul>
+          <div class="proj-case-demo" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <a class="proj-case-link" style="display:inline-block;margin-top:0;font-weight:500;" href="group-discussion-demo.html">体验演示 <span lang="en">· Try Demo</span> <span aria-hidden="true">&rarr;</span></a>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:5px;">脱敏演示版 · <span lang="en">Sanitised Portfolio Demo</span></p>
+          </div>
+        </article>
 
         <!-- ST 投研工作台 -->
         <div class="project-card reveal reveal-delay-1">

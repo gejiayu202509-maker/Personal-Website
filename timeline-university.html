@@ -52,14 +52,15 @@
 
     .uni-collage {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-auto-rows: 118px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       margin: 10px 0 52px;
     }
 
     .uni-photo {
       position: relative;
+      aspect-ratio: 4 / 3;
+      margin: 0;
       overflow: hidden;
       border-radius: 14px;
       border: 0.5px solid rgba(255,255,255,0.45);
@@ -85,19 +86,6 @@
 
     .uni-photo:hover img {
       transform: scale(1.05);
-    }
-
-    .uni-photo-stack {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 2px;
-      width: 100%;
-      height: 100%;
-    }
-
-    .uni-photo-stack img {
-      min-height: 0;
-      height: 100%;
     }
 
     .uni-photo::after {
@@ -129,29 +117,8 @@
       opacity: 0.82;
     }
 
-    .uni-photo--harbour {
-      grid-column: span 3;
-      grid-row: span 2;
-    }
-
-    .uni-photo--fitness {
-      grid-column: span 3;
-      grid-row: span 3;
-    }
-
-    .uni-photo--history {
-      grid-column: span 3;
-      grid-row: span 2;
-    }
-
-    .uni-photo--social {
-      grid-column: span 2;
-      grid-row: span 2;
-    }
-
-    .uni-photo--champion {
-      grid-column: span 4;
-      grid-row: span 2;
+    .uni-photo--fitness img {
+      object-position: center 40%;
     }
 
     .pillar-icon {
@@ -256,25 +223,21 @@
     }
 
     /* Responsive */
+    @media (max-width: 860px) {
+      .uni-collage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 700px) {
       .pillar-grid {
         column-count: 1;
       }
+    }
 
+    @media (max-width: 560px) {
       .uni-collage {
-        grid-template-columns: 1fr;
-        grid-auto-rows: auto;
-      }
-
-      .uni-photo,
-      .uni-photo--harbour,
-      .uni-photo--fitness,
-      .uni-photo--history,
-      .uni-photo--social,
-      .uni-photo--champion {
-        grid-column: auto;
-        grid-row: auto;
-        aspect-ratio: 4 / 3;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .uni-photo--fitness {
@@ -337,11 +300,12 @@
         <figcaption class="uni-photo-caption">学习历史 <span>Studying history beyond my major</span></figcaption>
       </figure>
       <figure class="uni-photo uni-photo--social">
-        <div class="uni-photo-stack">
-          <img decoding="async" src="assets/uni-4.webp" alt="社交" width="1200" height="900" loading="lazy">
-          <img decoding="async" src="assets/uni-6.webp" alt="社交 · 活动合影" width="1200" height="900" loading="lazy">
-        </div>
-        <figcaption class="uni-photo-caption">社交 <span>Learning through people</span></figcaption>
+        <img decoding="async" src="assets/uni-4.webp" alt="巴士上的双人合影" width="1200" height="900" loading="lazy">
+        <figcaption class="uni-photo-caption">社交 · 巴士合影 <span>Bus ride with a friend</span></figcaption>
+      </figure>
+      <figure class="uni-photo uni-photo--social">
+        <img decoding="async" src="assets/uni-6.webp" alt="大学活动上的双人合影" width="1200" height="900" loading="lazy">
+        <figcaption class="uni-photo-caption">社交 · 活动合影 <span>Campus event</span></figcaption>
       </figure>
       <figure class="uni-photo uni-photo--champion">
         <img decoding="async" src="assets/uni-5.webp" alt="联赛夺冠" width="1200" height="783" loading="lazy">
